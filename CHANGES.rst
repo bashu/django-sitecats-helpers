@@ -1,6 +1,12 @@
 Changes
 -------
 
+1.2.2 (unreleased)
+~~~~~~~~~~~~~~~~~~
+
+* Fixed ``CategoryCounter`` ignoring ``get_queryset()`` of the admin classes that follow it. It now uses the model's default manager, like ``ModelAdmin``, instead of ``objects``.
+* Fixed a server error in ``CategoryListFilter`` on invalid ``?category=`` values; they are now ignored.
+
 1.2.1 (2026-11-12)
 ~~~~~~~~~~~~~~~~~~
 

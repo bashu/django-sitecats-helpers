@@ -56,3 +56,17 @@ class TestCategoryListFilter:
         qs = f.queryset(request, Article.objects.all())
         assert list(qs) == [self.article]
         assert self.other_article not in qs
+
+    @pytest.mark.parametrize("value", ["abc", ""])
+    def test_queryset_invalid_value_is_noop(self, value):
+        request = self.factory.get("/", {"category": value})
+        f = CategoryListFilter(
+            request,
+            {"category": [value]},
+            Article,
+            self.model_admin,
+        )
+        assert set(f.queryset(request, Article.objects.all())) == {
+            self.article,
+            self.other_article,
+        }
