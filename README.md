@@ -5,8 +5,8 @@
 | Name                                  |    Stmts |     Miss |    Cover |   Missing |
 |-------------------------------------- | -------: | -------: | -------: | --------: |
 | src/sitecats\_helpers/\_\_init\_\_.py |        0 |        0 |     100% |           |
-| src/sitecats\_helpers/admin.py        |       32 |        0 |     100% |           |
-| **TOTAL**                             |   **32** |    **0** | **100%** |           |
+| src/sitecats\_helpers/admin.py        |       37 |        0 |     100% |           |
+| **TOTAL**                             |   **37** |    **0** | **100%** |           |
 
 
 ## Setup coverage badge
