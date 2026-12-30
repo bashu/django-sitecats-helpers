@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.contrib.contenttypes.admin import GenericStackedInline
 from django.contrib.contenttypes.admin import GenericTabularInline
 from django.contrib.contenttypes.models import ContentType
+from django.core.exceptions import ValidationError
 from django.db.models import Count
 from django.utils.translation import gettext_lazy as _
 
@@ -10,7 +11,8 @@ from sitecats.utils import get_tie_model
 
 class CategoryCounter:
     def get_queryset(self, request):
-        return self.model.objects.get_queryset().annotate(
+        queryset = super().get_queryset(request)
+        return queryset.annotate(
             category_counter=Count("categories__category", distinct=True),
         )
 
@@ -38,7 +40,13 @@ class CategoryListFilter(admin.SimpleListFilter):
 
     def queryset(self, request, queryset):
         if self.value() is not None:
-            return queryset.filter(categories__category__id=self.value()).distinct()
+            try:
+                return queryset.filter(
+                    categories__category__id=self.value(),
+                ).distinct()
+            except (ValueError, ValidationError):
+                # The value comes from the URL and may not be a valid category id
+                return queryset
         return queryset
 
 
