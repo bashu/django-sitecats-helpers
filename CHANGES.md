@@ -1,5 +1,9 @@
 ## Changes
 
+### 1.2.3 (2027-01-01)
+
+* Deprecated the package: its helpers are now part of `django-sitecats` 1.4.0 as `sitecats.admin`. See README for migration steps. This is the final release.
+
 ### 1.2.2 (2026-12-30)
 
 * Fixed `CategoryCounter` ignoring `get_queryset()` of the admin classes that follow it. It now uses the model's default manager, like `ModelAdmin`, instead of `objects`.
