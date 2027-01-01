@@ -1,5 +1,15 @@
 # django-sitecats-helpers
 
+> [!WARNING]
+> **This package is deprecated.** Its helpers are now part of [django-sitecats](https://github.com/idlesign/django-sitecats) itself, starting with version 1.4.0.
+>
+> To migrate:
+>
+> 1. Upgrade: `pip install "django-sitecats>=1.4.0"`.
+> 2. Replace `sitecats_helpers.admin` with `sitecats.admin` in your imports.
+> 3. Remove `sitecats_helpers` from `INSTALLED_APPS`.
+> 4. Uninstall this package: `pip uninstall django-sitecats-helpers`.
+
 [![PyPI version](https://badge.fury.io/py/django-sitecats-helpers.svg)](https://badge.fury.io/py/django-sitecats-helpers)
 [![Python versions](https://img.shields.io/pypi/pyversions/django-sitecats-helpers.svg)](https://pypi.python.org/pypi/django-sitecats-helpers/)
 [![Django versions](https://img.shields.io/pypi/djversions/django-sitecats-helpers.svg)](https://pypi.python.org/pypi/django-sitecats-helpers/)

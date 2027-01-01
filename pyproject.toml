@@ -11,7 +11,7 @@ license-files = [ "AUTHORS", "LICENSE" ]
 authors = [ { name = "Basil Shubin", email = "basil.shubin@gmail.com" } ]
 requires-python = ">=3.11"
 classifiers = [
-  "Development Status :: 5 - Production/Stable",
+  "Development Status :: 7 - Inactive",
   "Environment :: Web Environment",
   "Framework :: Django",
   "Framework :: Django :: 5.2",
